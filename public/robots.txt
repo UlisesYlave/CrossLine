@@ -1,0 +1,17 @@
+# Allow all search engines to crawl the site
+User-agent: *
+Allow: /
+Disallow: /api/
+
+# Specific rules for common crawlers
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+# Sitemap location
+Sitemap: https://crossline.vercel.app/sitemap.xml
+
+# Crawl delay (optional - in seconds)
+Crawl-delay: 1
