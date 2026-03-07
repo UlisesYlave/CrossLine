@@ -62,10 +62,21 @@ function checkWinner(board) {
 
 app.prepare().then(() => {
   const httpServer = createServer(handler);
+  
+  // Configure allowed origins for CORS
+  const allowedOrigins = process.env.NODE_ENV === "production" 
+    ? [
+        "https://crossline-production.up.railway.app",
+        "https://cross-line.vercel.app",
+        process.env.FRONTEND_URL || ""
+      ].filter(Boolean)
+    : "*";
+
   const io = new Server(httpServer, {
     cors: {
-      origin: process.env.NODE_ENV === "production" ? "https://crossline-production.up.railway.app" : "*",
-      methods: ["GET", "POST"]
+      origin: allowedOrigins,
+      methods: ["GET", "POST"],
+      credentials: true
     }
   });
 
