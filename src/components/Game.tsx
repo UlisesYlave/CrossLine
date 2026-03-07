@@ -6,7 +6,6 @@ import { Lobby } from "./Lobby";
 import { MatchmakingScreen } from "./MatchmakingScreen";
 import { WaitingForCodeScreen } from "./WaitingForCodeScreen";
 import { GameBoard } from "./GameBoard";
-import { WaitingPopup } from "./WaitingPopup";
 import { GameOverModal } from "./GameOverModal";
 
 export function Game() {
