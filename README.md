@@ -17,6 +17,20 @@ CrossLine is a real-time online multiplayer Tic-Tac-Toe game built with **Next.j
 npm install
 ```
 
+### Environment Setup
+
+Create a `.env.local` file at the project root:
+
+```bash
+# For local development (optional, uses server URL if not set)
+# NEXT_PUBLIC_SOCKET_URL=http://localhost:3001
+
+# For production, set to your deployed server URL
+NEXT_PUBLIC_SOCKET_URL=https://your-production-url.app
+```
+
+If `NEXT_PUBLIC_SOCKET_URL` is not provided, the client will connect to the server running on the same origin.
+
 ### Running in Development
 
 ```bash
@@ -25,6 +39,8 @@ npm run dev
 
 Opens the app at [http://localhost:3001](http://localhost:3001).
 
+The development server runs both the Next.js app and Socket.IO server on the same port.
+
 ### Running in Production
 
 ```bash
@@ -32,19 +48,45 @@ npm run build
 npm start
 ```
 
+Set `NODE_ENV=production` for production mode. The server defaults to port `3001` or uses the `PORT` environment variable if set.
+
 ---
 
 ## Tech Stack
 
-- **Next.js 16** — React framework (App Router)
-- **React 19** — UI library
-- **Socket.IO** — Real-time bidirectional communication (client + server)
+- **Next.js 16.1.6** — React framework (App Router)
+- **React 19.2.3** — UI library
+- **Socket.IO 4.8.3** — Real-time bidirectional communication (client + server)
 - **Tailwind CSS 4** — Utility-first CSS
-- **TypeScript** — Type safety
+- **TypeScript 5** — Type safety
 
 ---
 
-## Project Structure
+## Available Scripts
+
+- `npm run dev` — Start development server (Next.js + Socket.IO on port 3001)
+- `npm run build` — Build Next.js app for production
+- `npm start` — Run production server
+- `npm run lint` — Run ESLint on the project
+
+---
+
+## Deployment
+
+### Railway Deployment
+
+The project is designed for easy deployment on [Railway](https://railway.app/):
+
+1. **Connect your GitHub repository** to Railway
+2. **Set environment variables:**
+   - `NODE_ENV=production`
+   - `NEXT_PUBLIC_SOCKET_URL=https://your-railway-app.up.railway.app` (your app's URL)
+3. **Set the start command:** `npm start`
+4. **Deploy** — Railway will automatically build and run the app
+
+The server uses `PORT` environment variable (Railway sets this automatically) or defaults to `3001`.
+
+---
 
 ```
 crossline/
@@ -246,6 +288,35 @@ The server is authoritative — **all game logic runs on the server**:
 - Win detection happens server-side so results can't be spoofed.
 
 Clients are purely for rendering and sending user actions.
+
+---
+
+## Troubleshooting
+
+### Port Already in Use
+
+If port 3001 is already in use, specify a different port:
+
+```bash
+PORT=3002 npm run dev
+```
+
+### Socket Connection Issues
+
+1. **Check browser console** for connection errors
+2. **Verify `NEXT_PUBLIC_SOCKET_URL`** matches your server URL in `.env.local`
+3. **Clear browser cache** and refresh the page
+4. **Check firewall** — ensure WebSocket connections are allowed
+
+### Build Errors
+
+If you encounter build errors:
+
+```bash
+npm run lint
+```
+
+This will show ESLint errors. Fix them before building.
 
 ---
 
