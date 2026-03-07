@@ -15,6 +15,9 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "CrossLine - Multiplayer Tic-Tac-Toe",
   description: "Play Tic-Tac-Toe with friends or random opponents online!",
+  icons: {
+    icon: "/favicon.svg",
+  },
 };
 
 export default function RootLayout({
