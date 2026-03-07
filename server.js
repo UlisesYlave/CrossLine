@@ -3,7 +3,7 @@ const next = require("next");
 const { Server } = require("socket.io");
 
 const dev = process.env.NODE_ENV !== "production";
-const hostname = "localhost";
+const hostname = process.env.NODE_ENV === "production" ? "0.0.0.0" : "localhost";
 const port = process.env.PORT || 3001;
 
 const app = next({ dev, hostname, port });
@@ -62,7 +62,12 @@ function checkWinner(board) {
 
 app.prepare().then(() => {
   const httpServer = createServer(handler);
-  const io = new Server(httpServer);
+  const io = new Server(httpServer, {
+    cors: {
+      origin: process.env.NODE_ENV === "production" ? "https://crossline-production.up.railway.app" : "*",
+      methods: ["GET", "POST"]
+    }
+  });
 
   io.on("connection", (socket) => {
     console.log(`Player connected: ${socket.id}`);
@@ -295,7 +300,10 @@ app.prepare().then(() => {
       console.error(err);
       process.exit(1);
     })
-    .listen(port, () => {
-      console.log(`> CrossLine ready on http://${hostname}:${port}`);
+    .listen(port, hostname, () => {
+      const displayUrl = process.env.NODE_ENV === "production" 
+        ? `https://crossline-production.up.railway.app`
+        : `http://${hostname}:${port}`;
+      console.log(`> CrossLine ready on ${displayUrl}`);
     });
 });
