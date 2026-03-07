@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <!-- Main page -->
   <url>
-    <loc>https://crossline.vercel.app/</loc>
+    <loc>https://cross-line.vercel.app/</loc>
     <lastmod>2026-03-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
@@ -10,7 +10,7 @@
   
   <!-- About/Rules page (if you add one) -->
   <url>
-    <loc>https://crossline.vercel.app/about</loc>
+    <loc>https://cross-line.vercel.app/about</loc>
     <lastmod>2026-03-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>

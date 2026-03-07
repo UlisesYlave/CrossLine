@@ -30,7 +30,7 @@ export function useSocket() {
   const [isConnected, setIsConnected] = useState(false);
 
   useEffect(() => {
-    const socket = io();
+    const socket = io(process.env.NEXT_PUBLIC_SOCKET_URL || "http://localhost:3001");
     socketRef.current = socket;
 
     socket.on("connect", () => {
